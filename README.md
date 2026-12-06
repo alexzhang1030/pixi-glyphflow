@@ -3,13 +3,19 @@
 A million-label text layer for PixiJS 8 with compact CPU storage, instanced WebGL/WebGPU rendering,
 worker shaping, bounded glyph atlases, dense culling, and first-class pixi-viewport integration.
 
+## Released vs. development
+
+- **Released:** npm installs [v1.2.0](https://github.com/alexzhang1030/pixi-glyphflow/releases/tag/v1.2.0).
+  Use the [v1.2.0 README](https://github.com/alexzhang1030/pixi-glyphflow/blob/v1.2.0/README.md)
+  and [v1.2.0 API reference](https://github.com/alexzhang1030/pixi-glyphflow/blob/v1.2.0/docs/api.md)
+  for the published package.
+- **Development (main):** GPU-scene residency and the R8/RGBA8 atlas texture arrays below
+  are not available in the published v1.2.0 package. Try them from a checkout of `main`.
+
 ## Highlights
 
 - One `TextLayer` retains 1,000,000 labels in 72 MiB of fixed-width CPU storage.
 - One instanced draw submits 8,000,000 visible glyphs through a 32-byte glyph record.
-- Two atlas texture arrays (R8 and RGBA8) bind every page as a layer, so mixed modes stay one draw.
-- Explicit WebGPU GPU-scene residency keeps one million label records, up to 64 prototypes, and up
-  to 8 canonical paints on the GPU while camera commits refresh one compute viewport uniform.
 - `updatePositions` applies 100,000 packed x/y changes in 3.40 ms p95 on the reference M1 Pro.
 - `updateTextPositions` applies 100,000 text and x/y changes in 14.20 ms p95.
 - `showAll()` and `hideAll()` update the complete resident visibility column with one commit.
@@ -20,7 +26,13 @@ worker shaping, bounded glyph atlases, dense culling, and first-class pixi-viewp
 - Binary font registration, recursive fallback aliases, and sparse per-label shaping controls support product-owned typography.
 - Optional accessibility, viewport, shaping, and advanced-rendering subpaths keep entry points focused.
 
-## Install
+### On main (unreleased)
+
+- Two atlas texture arrays (R8 and RGBA8) bind every page as a layer, so mixed modes stay one draw.
+- Explicit WebGPU GPU-scene residency keeps one million label records, up to 64 prototypes, and up
+  to 8 canonical paints on the GPU while camera commits refresh one compute viewport uniform.
+
+## Install the published package
 
 ```bash
 bun add pixi-glyphflow pixi.js
@@ -83,10 +95,11 @@ await labels.commit();
 Mutations are synchronous. `commit()` publishes the accepted dirty set through one monotonic
 revision and completes associated shaping, atlas, upload, and visibility work.
 
-### Opt into GPU-scene residency
+### Opt into GPU-scene residency (main only)
 
-Viewport residency remains the default. A uniform WebGPU scene can explicitly retain its full
-label record set on the GPU:
+This example requires building from `main`; it does not work with the published v1.2.0 package.
+Viewport residency remains the default on `main`. A uniform WebGPU scene can explicitly retain
+its full label record set on the GPU:
 
 ```ts
 import { Application } from "pixi.js";
@@ -282,8 +295,9 @@ remaining supported appearance controls.
 
 The committed browser artifacts use Chrome on an Apple M1 Pro, isolated processes, explicit GPU
 completion, warmup frames, and p95 reporting. The 1.1.0 rows are the published WebGL baseline. The
-GPU-resident rows come from the current WebGPU 1.2.0 schema 7 raw runs and schema 4 promotion
-aggregate with 1,000,000 labels and 100,000 movers.
+GPU-resident rows come from unreleased WebGPU development builds on `main` (schema 7 raw runs
+and schema 4 promotion aggregate, with 1,000,000 labels and 100,000 movers). The `1.2.0` suffix
+in those artifact filenames is a historical label, not the npm version that produced the results.
 
 | Workload                          |                           Scale | Frame p95 |
 | --------------------------------- | ------------------------------: | --------: |
