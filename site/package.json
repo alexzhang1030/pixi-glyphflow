@@ -12,11 +12,11 @@
     "typecheck": "bun run --cwd .. build && nuxt typecheck"
   },
   "dependencies": {
-    "nuxt": "4.5.2",
+    "nuxt": "4.7.1",
     "pixi-viewport": "6.0.3",
     "pixi.js": "8.19.0",
     "shiki": "4.3.1",
-    "vue": "3.5.40",
+    "vue": "3.5.47",
     "vue-router": "4.6.4"
   },
   "devDependencies": {
